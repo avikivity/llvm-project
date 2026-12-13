@@ -12507,6 +12507,8 @@ bool Sema::CheckFunctionDeclaration(Scope *S, FunctionDecl *NewFD,
   bool MayNeedOverloadableChecks = false;
 
   inferLifetimeCaptureByAttribute(NewFD);
+  LookupImportedHiddenFriendRedeclarations(NewFD, Previous);
+
   // Merge or overload the declaration with an existing declaration of
   // the same name, if appropriate.
   if (!Previous.empty()) {
